@@ -103,3 +103,9 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 module.exports = app;
+
+const authRoutes = require('./routes/authRoutes');
+const kanGrubuRoutes = require('./routes/kanGrubuRoutes');
+
+app.use('/api/auth', authRoutes);
+app.use('/api/kan-gruplari', kanGrubuRoutes);
