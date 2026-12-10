@@ -4,10 +4,12 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const kanGrubuRoutes = require('./routes/kanGrubuRoutes');
+const bagisNoktasiRoutes = require('./routes/bagisNoktasiRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -97,15 +99,11 @@ app.get('/api/health', async (req, res) => {
 
 // Rotalar
 app.use('/api/auth', authRoutes);
+app.use('/api/kan-gruplari', kanGrubuRoutes);
+app.use('/api/bagis-noktalari', bagisNoktasiRoutes);
 
 // 404 ve merkezi hata yakalayıcı
 app.use(notFoundHandler);
 app.use(errorHandler);
 
 module.exports = app;
-
-const authRoutes = require('./routes/authRoutes');
-const kanGrubuRoutes = require('./routes/kanGrubuRoutes');
-
-app.use('/api/auth', authRoutes);
-app.use('/api/kan-gruplari', kanGrubuRoutes);
