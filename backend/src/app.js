@@ -10,6 +10,7 @@ const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const kanGrubuRoutes = require('./routes/kanGrubuRoutes');
 const bagisNoktasiRoutes = require('./routes/bagisNoktasiRoutes');
+const bagisciRoutes = require('./routes/bagisciRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -101,6 +102,7 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/kan-gruplari', kanGrubuRoutes);
 app.use('/api/bagis-noktalari', bagisNoktasiRoutes);
+app.use('/api/bagiscilar', bagisciRoutes);
 
 // 404 ve merkezi hata yakalayıcı
 app.use(notFoundHandler);
