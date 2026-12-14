@@ -5,8 +5,10 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
+const swaggerUi = require('swagger-ui-express');
 
 const pool = require('./config/db');
+const swaggerSpec = require('./config/swagger');
 const authRoutes = require('./routes/authRoutes');
 const kanGrubuRoutes = require('./routes/kanGrubuRoutes');
 const bagisNoktasiRoutes = require('./routes/bagisNoktasiRoutes');
@@ -79,6 +81,8 @@ app.get('/', (req, res) => {
   return res.status(200).json({
     message: 'Kan Bağışı Gönüllü Takip Sistemi API çalışıyor.',
     health: '/api/health',
+    docs: '/api-docs',
+    openapi: '/api-docs.json',
   });
 });
 
@@ -99,6 +103,27 @@ app.get('/api/health', async (req, res) => {
     });
   }
 });
+
+// OpenAPI / Swagger dokümantasyonu
+app.get('/api-docs.json', (req, res) => {
+  return res.status(200).json(swaggerSpec);
+});
+
+app.use(
+  '/api-docs',
+  (req, res, next) => {
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:"
+    );
+    return next();
+  },
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    explorer: true,
+    customSiteTitle: 'Kan Bağışı Takip API Dokümantasyonu',
+  })
+);
 
 // Rotalar
 app.use('/api/auth', authRoutes);
