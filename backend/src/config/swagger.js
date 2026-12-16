@@ -156,7 +156,7 @@ const swaggerDefinition = {
           telefon: { type: 'string', nullable: true, example: '02820000000' },
           calisma_saatleri: { type: 'string', nullable: true, example: '09:00-17:00' },
           aktif: { type: 'boolean', example: true },
-          olusturulma_tarihi: { type: 'string', format: 'date-time' },
+          created_at: { type: 'string', format: 'date-time' },
         },
       },
       BagisNoktasiInput: {
@@ -176,7 +176,7 @@ const swaggerDefinition = {
         type: 'object',
         properties: {
           id: { type: 'integer', example: 1 },
-          kullanici_id: { type: 'integer', example: 2 },
+          user_id: { type: 'integer', example: 2 },
           ad_soyad: { type: 'string', example: 'Mehmet Demir' },
           email: { type: 'string', format: 'email', example: 'mehmet@ornek.local' },
           telefon: { type: 'string', example: '05551112233' },
@@ -187,8 +187,8 @@ const swaggerDefinition = {
           kan_grubu_aciklama: { type: 'string', example: 'A Rh Pozitif' },
           aktif: { type: 'boolean', example: true },
           notlar: { type: 'string', nullable: true },
-          olusturulma_tarihi: { type: 'string', format: 'date-time' },
-          guncellenme_tarihi: { type: 'string', format: 'date-time' },
+          created_at: { type: 'string', format: 'date-time' },
+          updated_at: { type: 'string', format: 'date-time' },
         },
       },
       BagisciInput: {
@@ -221,7 +221,7 @@ const swaggerDefinition = {
           miktar_ml: { type: 'integer', minimum: 200, maximum: 600, example: 450 },
           durum: { type: 'string', enum: ['planlandi', 'tamamlandi', 'iptal'], example: 'planlandi' },
           aciklama: { type: 'string', nullable: true },
-          olusturulma_tarihi: { type: 'string', format: 'date-time' },
+          created_at: { type: 'string', format: 'date-time' },
         },
       },
       BagisKaydiCreateInput: {

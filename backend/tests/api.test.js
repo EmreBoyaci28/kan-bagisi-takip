@@ -67,7 +67,7 @@ afterAll(async () => {
       await pool.query('DELETE FROM bagis_noktalari WHERE id = $1', [createdNoktaId]);
     }
 
-    await pool.query('DELETE FROM kullanicilar WHERE email = $1', [registeredUserEmail]);
+    await pool.query('DELETE FROM users WHERE email = $1', [registeredUserEmail]);
   } finally {
     await pool.end();
   }
@@ -213,7 +213,7 @@ describe('Bağışçılar CRUD, Arama ve Sahiplik', () => {
       .set('Authorization', `Bearer ${userToken}`)
       .send(userPayload);
     expect(userCreated.status).toBe(201);
-    expect(userCreated.body.data.kullanici_id).toBe(userId);
+    expect(userCreated.body.data.user_id).toBe(userId);
     userBagisciId = userCreated.body.data.id;
 
     const adminPayload = {

@@ -9,7 +9,7 @@ const SELECT_FIELDS = `
   telefon,
   calisma_saatleri,
   aktif,
-  olusturulma_tarihi
+  created_at
 `;
 
 async function getBagisNoktalari(req, res, next) {

@@ -14,7 +14,7 @@ const SELECT_WITH_RELATIONS = `
   bk.miktar_ml,
   bk.durum,
   bk.aciklama,
-  bk.olusturulma_tarihi
+  bk.created_at
 `;
 
 async function getBagisKayitlari(req, res, next) {
@@ -143,7 +143,7 @@ async function createBagisKaydi(req, res, next) {
          VALUES ($1, $2, $3, $4, $5, $6)
          RETURNING
            id, bagisci_id, bagis_noktasi_id, bagis_tarihi, miktar_ml,
-           durum, aciklama, olusturulma_tarihi
+           durum, aciklama, created_at
        )
        SELECT ${SELECT_WITH_RELATIONS}
        FROM inserted bk
@@ -213,7 +213,7 @@ async function updateBagisKaydi(req, res, next) {
          WHERE id = $${values.length}
          RETURNING
            id, bagisci_id, bagis_noktasi_id, bagis_tarihi, miktar_ml,
-           durum, aciklama, olusturulma_tarihi
+           durum, aciklama, created_at
        )
        SELECT ${SELECT_WITH_RELATIONS}
        FROM updated bk

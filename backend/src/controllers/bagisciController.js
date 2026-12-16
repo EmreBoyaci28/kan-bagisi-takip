@@ -1,8 +1,8 @@
 const pool = require('../config/db');
 
 const SORT_MAP = {
-  yeni: 'b.olusturulma_tarihi DESC, b.id DESC',
-  eski: 'b.olusturulma_tarihi ASC, b.id ASC',
+  yeni: 'b.created_at DESC, b.id DESC',
+  eski: 'b.created_at ASC, b.id ASC',
   ad_asc: 'b.ad_soyad ASC, b.id ASC',
   ad_desc: 'b.ad_soyad DESC, b.id DESC',
   sehir_asc: 'b.sehir ASC, b.ad_soyad ASC',
@@ -12,7 +12,7 @@ const SORT_MAP = {
 
 const SELECT_WITH_BLOOD_GROUP = `
   b.id,
-  b.kullanici_id,
+  b.user_id,
   b.ad_soyad,
   b.email,
   b.telefon,
@@ -23,8 +23,8 @@ const SELECT_WITH_BLOOD_GROUP = `
   kg.aciklama AS kan_grubu_aciklama,
   b.aktif,
   b.notlar,
-  b.olusturulma_tarihi,
-  b.guncellenme_tarihi
+  b.created_at,
+  b.updated_at
 `;
 
 async function getBagiscilar(req, res, next) {
@@ -127,7 +127,7 @@ async function getBagisciById(req, res, next) {
          bk.miktar_ml,
          bk.durum,
          bk.aciklama,
-         bk.olusturulma_tarihi
+         bk.created_at
        FROM bagis_kayitlari bk
        LEFT JOIN bagis_noktalari bn ON bn.id = bk.bagis_noktasi_id
        WHERE bk.bagisci_id = $1
@@ -162,11 +162,11 @@ async function createBagisci(req, res, next) {
     const { rows } = await pool.query(
       `WITH inserted AS (
          INSERT INTO bagiscilar
-           (kullanici_id, ad_soyad, email, telefon, dogum_tarihi, sehir, kan_grubu_id, aktif, notlar)
+           (user_id, ad_soyad, email, telefon, dogum_tarihi, sehir, kan_grubu_id, aktif, notlar)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
          RETURNING
-           id, kullanici_id, ad_soyad, email, telefon, dogum_tarihi, sehir,
-           kan_grubu_id, aktif, notlar, olusturulma_tarihi, guncellenme_tarihi
+           id, user_id, ad_soyad, email, telefon, dogum_tarihi, sehir,
+           kan_grubu_id, aktif, notlar, created_at, updated_at
        )
        SELECT ${SELECT_WITH_BLOOD_GROUP}
        FROM inserted b
@@ -196,7 +196,7 @@ async function createBagisci(req, res, next) {
 async function updateBagisci(req, res, next) {
   try {
     const existingResult = await pool.query(
-      'SELECT id, kullanici_id FROM bagiscilar WHERE id = $1',
+      'SELECT id, user_id FROM bagiscilar WHERE id = $1',
       [req.params.id]
     );
 
@@ -207,7 +207,7 @@ async function updateBagisci(req, res, next) {
     }
 
     const existing = existingResult.rows[0];
-    if (req.user.role !== 'admin' && existing.kullanici_id !== req.user.id) {
+    if (req.user.role !== 'admin' && existing.user_id !== req.user.id) {
       return res.status(403).json({
         message: 'Bu bağışçı kaydını güncelleme yetkiniz bulunmamaktadır.',
       });
@@ -235,11 +235,11 @@ async function updateBagisci(req, res, next) {
              kan_grubu_id = $6,
              aktif = COALESCE($7, aktif),
              notlar = $8,
-             guncellenme_tarihi = CURRENT_TIMESTAMP
+             updated_at = CURRENT_TIMESTAMP
          WHERE id = $9
          RETURNING
-           id, kullanici_id, ad_soyad, email, telefon, dogum_tarihi, sehir,
-           kan_grubu_id, aktif, notlar, olusturulma_tarihi, guncellenme_tarihi
+           id, user_id, ad_soyad, email, telefon, dogum_tarihi, sehir,
+           kan_grubu_id, aktif, notlar, created_at, updated_at
        )
        SELECT ${SELECT_WITH_BLOOD_GROUP}
        FROM updated b
