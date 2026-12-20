@@ -5,6 +5,7 @@ import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
+import BagiscilarPage from './pages/BagiscilarPage';
 
 function ComingSoon({ title, description }) {
   return (
@@ -31,15 +32,7 @@ export default function App() {
             }
           >
             <Route path="/" element={<DashboardPage />} />
-            <Route
-              path="/bagiscilar"
-              element={
-                <ComingSoon
-                  title="Bağışçılar"
-                  description="Bağışçı listeleme, arama, filtreleme ve CRUD ekranı bir sonraki adımda eklenecek."
-                />
-              }
-            />
+            <Route path="/bagiscilar" element={<BagiscilarPage />} />
             <Route
               path="/bagis-noktalari"
               element={
