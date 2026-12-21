@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import BagiscilarPage from './pages/BagiscilarPage';
+import BagisNoktalariPage from './pages/BagisNoktalariPage';
 
 function ComingSoon({ title, description }) {
   return (
@@ -33,15 +34,7 @@ export default function App() {
           >
             <Route path="/" element={<DashboardPage />} />
             <Route path="/bagiscilar" element={<BagiscilarPage />} />
-            <Route
-              path="/bagis-noktalari"
-              element={
-                <ComingSoon
-                  title="Bağış Noktaları"
-                  description="Bağış merkezleri yönetim ekranı sıradaki adımda eklenecek."
-                />
-              }
-            />
+            <Route path="/bagis-noktalari" element={<BagisNoktalariPage />} />
             <Route
               path="/bagis-kayitlari"
               element={
