@@ -7,15 +7,7 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import BagiscilarPage from './pages/BagiscilarPage';
 import BagisNoktalariPage from './pages/BagisNoktalariPage';
-
-function ComingSoon({ title, description }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
-    </div>
-  );
-}
+import BagisKayitlariPage from './pages/BagisKayitlariPage';
 
 export default function App() {
   return (
@@ -35,15 +27,7 @@ export default function App() {
             <Route path="/" element={<DashboardPage />} />
             <Route path="/bagiscilar" element={<BagiscilarPage />} />
             <Route path="/bagis-noktalari" element={<BagisNoktalariPage />} />
-            <Route
-              path="/bagis-kayitlari"
-              element={
-                <ComingSoon
-                  title="Bağış Kayıtları"
-                  description="Randevu ve tamamlanan bağış kayıtları ekranı sıradaki adımda eklenecek."
-                />
-              }
-            />
+            <Route path="/bagis-kayitlari" element={<BagisKayitlariPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
