@@ -23,7 +23,7 @@ Gönüllü kan bağışçılarını, bağış noktalarını ve bağış kayıtla
 kan-bagisi-takip/
 ├── database/
 │   ├── schema.sql
-│   └── baslangic_verileri.sql
+│   └── seed.sql
 ├── backend/
 │   ├── src/
 │   │   ├── config/
@@ -82,7 +82,7 @@ kan-bagisi-takip/
 PostgreSQL üzerinde proje veritabanını oluşturup sırasıyla şema ve başlangıç verilerini çalıştırın:
 
 - `database/schema.sql`
-- `database/baslangic_verileri.sql`
+- `database/seed.sql`
 
 ### 2. Backend
 
