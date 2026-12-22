@@ -163,3 +163,23 @@ npm test
 ```
 
 `tests/api.test.js` dosyası sağlık kontrolü, OpenAPI şeması, kimlik doğrulama, yetkilendirme (401/403), doğrulama (400), çakışma (409), arama/sayfalama, istatistikler ve temizlik adımlarını kapsayan 12 testi çalıştırır.
+
+
+
+## Ekran Görüntüleri
+
+| Giriş Ekranı | Genel Bakış (Dashboard) |
+| :---: | :---: |
+| ![Giriş Ekranı](docs/screenshots/login.png) | ![Genel Bakış](docs/screenshots/dashboard.png) |
+
+| Bağışçılar | Bağış Kayıtları |
+| :---: | :---: |
+| ![Bağışçılar](docs/screenshots/bagiscilar.png) | ![Bağış Kayıtları](docs/screenshots/bagis-kayitlari.png) |
+
+| OpenAPI (Swagger UI) |
+| :---: |
+| ![Swagger UI](docs/screenshots/swagger.png) |
+
+## Yapay Zekâ Aracı Kullanımı
+
+Bu projenin geliştirilmesi sürecinde Gemini yapay zekâ aracından; proje iskeletinin planlanması, Express ve React bileşen taslaklarının oluşturulması, veritabanı/import hatalarının ayıklanması, Jest test kurgusunun hazırlanması ve `README.md` dokümantasyonunun düzenlenmesi aşamalarında destek alınmıştır. Eklenen tüm kodlar yerel PostgreSQL ortamında çalıştırılarak, Swagger UI ve otomatik testlerle doğrulanarak projeye dahil edilmiştir.
